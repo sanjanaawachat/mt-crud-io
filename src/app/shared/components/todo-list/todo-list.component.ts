@@ -9,8 +9,7 @@ import { Itodo } from '../../models/Itodo';
 export class TodoListComponent implements OnInit {
   @Input() gettodolist!: Array<Itodo>;
   @Output() getremovetodo: EventEmitter<string> = new EventEmitter<string>();
-@Output() getEdittodo: EventEmitter<Itodo> =
-new EventEmitter<Itodo>();
+@Output() getEdittodo: EventEmitter<Itodo> = new EventEmitter<Itodo>();
 
   constructor() { }
 

@@ -26,16 +26,15 @@ export class TodoFormComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if (changes['edittodoobj'] && this.edittodoobj) {
+    if (!!changes['edittodoobj'].currentValue) {
 
       this.isInEditMode = true;
 
-      setTimeout(() => {
         this.todoItem.nativeElement.value = this.edittodoobj.todoItem;
 
-        this.isCompleted.nativeElement.value =
-          this.edittodoobj.isCompleted.toString();
-      });
+        // this.isCompleted.nativeElement.value =
+        //   this.edittodoobj.isCompleted.toString();
+    
     }
   }
 
@@ -58,18 +57,12 @@ export class TodoFormComponent implements OnInit, OnChanges {
 
     let updatetodoObj: Itodo = {
       todoItem: this.todoItem.nativeElement.value,
-      isCompleted:
-        this.isCompleted.nativeElement.value === 'true',
+      isCompleted:this.isCompleted.nativeElement.value === 'true'? true :false,
       todoId: this.edittodoobj.todoId
     };
-
-
     this.emitupdateTodoItem.emit(updatetodoObj);
-
-   
     this.isInEditMode = false;
-
     this.todoItem.nativeElement.value = '';
-    this.isCompleted.nativeElement.value = 'true';
+    // this.isCompleted.nativeElement.value = 'true';
   }
 }
