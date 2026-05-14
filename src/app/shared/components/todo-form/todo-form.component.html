@@ -1,0 +1,19 @@
+<div class="container">
+    <div class="card-body">
+        <h2></h2>
+    <div class="form-group">
+        <label for="todoItem">Todo Item</label>
+        <input type="text" #todoItem class="form-control" id="todoItem" placeholder="Enter todo item">
+    </div>
+
+        <div class="form-group">
+        <label for="isCompleted">IsCompleted*</label>
+       <select name="" id="" #isCompleted class="form-control">
+        <option value="true">YES</option>
+        <option value="false">NO</option>
+       </select>
+    </div>
+
+    <button (click)="onaddTodo()" class="btn btn-block btn-outline-primary">ADD TODO BTN</button>
+    <button (click)="onupdateTodo()" class="btn btn-block btn-outline-warning">UPDATE TODO BTN</button>
+</div></div>
