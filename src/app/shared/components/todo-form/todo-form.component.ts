@@ -6,16 +6,16 @@ import { Itodo } from '../../models/Itodo';
   templateUrl: './todo-form.component.html',
   styleUrls: ['./todo-form.component.scss']
 })
+
 export class TodoFormComponent implements OnInit, OnChanges {
+
   @ViewChild('todoItem') todoItem!: ElementRef;
   @ViewChild('isCompleted') isCompleted!: ElementRef;
 
   @Input() edittodoobj!: Itodo;
+
   @Output() emitnewtodoItem: EventEmitter<Itodo> = new EventEmitter<Itodo>();
   @Output() emitupdateTodoItem: EventEmitter<Itodo> = new EventEmitter<Itodo>();
-
-
-
 
   isInEditMode: boolean = false;
 
@@ -24,37 +24,52 @@ export class TodoFormComponent implements OnInit, OnChanges {
   ngOnInit(): void {
   }
 
-  onaddTodo() {
-    let todoObj: Itodo = {
-      todoItem: this.todoItem.nativeElement.value,
-      isCompleted: this.isCompleted.nativeElement.value === 'true' ? true : false,
-      todoId: Date.now().toString()
-    }
-
-    this.emitnewtodoItem.emit(todoObj);
-    console.log(todoObj);
-
-  }
-
   ngOnChanges(changes: SimpleChanges): void {
 
-    if (changes['edittodoobj']) {
+    if (changes['edittodoobj'] && this.edittodoobj) {
 
       this.isInEditMode = true;
 
-      // PATCH DATA
-      this.todoItem.nativeElement.value = this.edittodoobj.todoItem;
-      this.isCompleted.nativeElement.value = this.edittodoobj.isCompleted
+      setTimeout(() => {
+        this.todoItem.nativeElement.value = this.edittodoobj.todoItem;
 
+        this.isCompleted.nativeElement.value =
+          this.edittodoobj.isCompleted.toString();
+      });
     }
   }
 
-  onupdateTodo(){
-    let updatetodoObj:Itodo={
-      todoItem:this.todoItem.nativeElement.value,
-      isCompleted:this.isCompleted.nativeElement.value === 'true' ? true : false,
-      todoId:this.edittodoobj.todoId
-    }
-    this.emitnewtodoItem.emit(updatetodoObj);
+  onaddTodo() {
+
+    let todoObj: Itodo = {
+      todoItem: this.todoItem.nativeElement.value,
+      isCompleted:
+        this.isCompleted.nativeElement.value === 'true',
+      todoId: Date.now().toString()
+    };
+
+    this.emitnewtodoItem.emit(todoObj);
+
+    this.todoItem.nativeElement.value = '';
+    this.isCompleted.nativeElement.value = 'true';
+  }
+
+  onupdateTodo() {
+
+    let updatetodoObj: Itodo = {
+      todoItem: this.todoItem.nativeElement.value,
+      isCompleted:
+        this.isCompleted.nativeElement.value === 'true',
+      todoId: this.edittodoobj.todoId
+    };
+
+
+    this.emitupdateTodoItem.emit(updatetodoObj);
+
+   
+    this.isInEditMode = false;
+
+    this.todoItem.nativeElement.value = '';
+    this.isCompleted.nativeElement.value = 'true';
   }
 }
