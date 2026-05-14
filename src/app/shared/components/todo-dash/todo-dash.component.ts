@@ -54,4 +54,9 @@ getRemoveTodo(id:string){
     let getIndex = this.todoArr.findIndex(t => t.todoId === id);
     this.todoArr.splice(getIndex, 1);
 }
+getUpdateTodo(todo: Itodo){
+    let getIndex = this.todoArr.findIndex(t => t.todoId === todo.todoId);
+    this.todoArr[getIndex] = todo;
+}
+
 }
